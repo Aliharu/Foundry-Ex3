@@ -2271,6 +2271,7 @@ exaltedthird.triggerBonusTypes = {
       resolve: "Ex3.Resolve",
       guile: "Ex3.Guile",
       rerollSuccesses: "Ex3.RerollSuccesses",
+      specialDefenseEffect: "Ex3.SpecialDefenseEffect",
     }
   }
 };
@@ -3150,15 +3151,15 @@ exaltedthird.selects = {
     },
   },
   triggerTimes: {
-    "beforeRoll": "Ex3.BeforeRoll",
-    "afterRoll": "Ex3.AfterRoll",
-    "beforeDefense": "Ex3.BeforeDefenseApplied",
-    "attackMissed": "Ex3.OnAttackMiss",
-    "beforeDamageRoll": "Ex3.BeforeDamageRoll",
-    "afterDamageRoll": "Ex3.AfterDamageRoll",
-    "beforeDamageApplied": "Ex3.BeforeDamageApplies",
-    "afterDamageApplied": "Ex3.AfterDamageApplied",
-    "itemAdded": "Ex3.WhenItemAdded"
+    beforeRoll: "Ex3.BeforeRoll",
+    afterRoll: "Ex3.AfterRoll",
+    beforeDefense: "Ex3.BeforeDefenseApplied",
+    attackMissed: "Ex3.OnAttackMiss",
+    beforeDamageRoll: "Ex3.BeforeDamageRoll",
+    afterDamageRoll: "Ex3.AfterDamageRoll",
+    beforeDamageApplied: "Ex3.BeforeDamageApplies",
+    afterDamageApplied: "Ex3.AfterDamageApplied",
+    itemAdded: "Ex3.WhenItemAdded"
   },
   artifactTypes: {
     mundane: "Ex3.Mundane",
@@ -3205,13 +3206,13 @@ exaltedthird.selects = {
     other: "Ex3.Other",
   },
   charmFunctionTypes: {
-    "benefit": "Ex3.Benefit",
-    "opposed": "Ex3.Opposed",
+    benefit: "Ex3.Benefit",
+    opposed: "Ex3.Opposed",
   },
   shipTraits: {
-    "speed": "Ex3.Speed",
-    "maneuverability": "Ex3.Maneuverability",
-    "speedAndManeuverability": "Ex3.SpeedAndManeuverability",
+    speed: "Ex3.Speed",
+    maneuverability: "Ex3.Maneuverability",
+    speedAndManeuverability: "Ex3.SpeedAndManeuverability",
   },
   specialAttacks: {
     aim: "Ex3.Aim",
@@ -3229,6 +3230,10 @@ exaltedthird.selects = {
     standard: "Ex3.Standard",
     exalt: "Ex3.Exalt",
   },
+  specialDefenseEffects: {
+    parryunblockable: "Ex3.ParryUnblockable",
+    dodgeundodgable: "Ex3.DodgeUnblockable"
+  }
 };
 
 exaltedthird.tripleActionStatblocks = {

@@ -51,6 +51,8 @@ export default class RollForm extends HandlebarsApplicationMixin(ApplicationV2) 
             this.object.defenseType = 'parry';
             this.object.unblockableAttack = false;
             this.object.undodgeableAttack = false;
+            this.object.parryUnblockable = false;
+            this.object.dodgeUndodgable = false;
             this.object.specialty = '';
             this.object.rollAccuracyOnce = false;
             this.object.attackType = data.attackType || 'withering';
@@ -962,10 +964,22 @@ export default class RollForm extends HandlebarsApplicationMixin(ApplicationV2) 
                     summary: "Target cannot use parry"
                 });
             }
+            if (this.object.parryUnblockable) {
+                effectsAndTags.push({
+                    name: "Ex3.ParryUnblockable",
+                    summary: "Target can parry unblockable attacks"
+                });
+            }
             if (this.object.undodgeableAttack) {
                 effectsAndTags.push({
                     name: "Ex3.Undodgeable",
                     summary: "Target cannot use evasion"
+                });
+            }
+            if (this.object.dodgeUndodgable) {
+                effectsAndTags.push({
+                    name: "Ex3.DodgeUndodgable",
+                    summary: "Target can dodge undodgeable attacks"
                 });
             }
             if (this.object.weaponTags["flexible"]) {
@@ -3366,7 +3380,7 @@ export default class RollForm extends HandlebarsApplicationMixin(ApplicationV2) 
         });
         const messageContent = await foundry.applications.handlebars.renderTemplate("systems/exaltedthird/templates/chat/added-opposing-charms-card.html", {
             actor: this.actor,
-            addingCharms: addingCharms,
+            addingCharms: this.object.addedCharms,
         });
         ChatMessage.create({
             user: game.user.id,
@@ -5057,36 +5071,40 @@ export default class RollForm extends HandlebarsApplicationMixin(ApplicationV2) 
                                         }
                                         break;
                                     case 'attackUnblockable':
-                                        this.object.unblockableAttack = (typeof cleanedValue === "boolean" ? cleanedValue : true);
-                                        if (typeof cleanedValue === "boolean" ? cleanedValue : true) {
-                                            if (this.object.undodgeableAttack) {
-                                                for (const target of Object.values(this.object.targets)) {
-                                                    target.rollData.defenseType = '';
-                                                    target.rollData.defense = 0;
-                                                }
-                                            } else {
-                                                for (const target of Object.values(this.object.targets)) {
-                                                    if (target.rollData.defenseType === 'parry') {
-                                                        target.rollData.defenseType = 'evasion';
-                                                        target.rollData.defense = target.rollData.evasion;
+                                        if (!this.object.parryUnblockable) {
+                                            this.object.unblockableAttack = (typeof cleanedValue === "boolean" ? cleanedValue : true);
+                                            if (typeof cleanedValue === "boolean" ? cleanedValue : true) {
+                                                if (this.object.undodgeableAttack) {
+                                                    for (const target of Object.values(this.object.targets)) {
+                                                        target.rollData.defenseType = '';
+                                                        target.rollData.defense = 0;
+                                                    }
+                                                } else {
+                                                    for (const target of Object.values(this.object.targets)) {
+                                                        if (target.rollData.defenseType === 'parry') {
+                                                            target.rollData.defenseType = 'evasion';
+                                                            target.rollData.defense = target.rollData.evasion;
+                                                        }
                                                     }
                                                 }
                                             }
                                         }
                                         break;
                                     case 'attackUndodgeable':
-                                        this.object.undodgeableAttack = (typeof cleanedValue === "boolean" ? cleanedValue : true);
-                                        if (typeof cleanedValue === "boolean" ? cleanedValue : true) {
-                                            if (this.object.unblockableAttack) {
-                                                for (const target of Object.values(this.object.targets)) {
-                                                    target.rollData.defenseType = '';
-                                                    target.rollData.defense = 0;
-                                                }
-                                            } else {
-                                                for (const target of Object.values(this.object.targets)) {
-                                                    if (target.rollData.defenseType === 'evasion') {
-                                                        target.rollData.defenseType = 'parry';
-                                                        target.rollData.defense = target.rollData.parry;
+                                        if (!this.object.dodgeUndodgable) {
+                                            this.object.undodgeableAttack = (typeof cleanedValue === "boolean" ? cleanedValue : true);
+                                            if (typeof cleanedValue === "boolean" ? cleanedValue : true) {
+                                                if (this.object.unblockableAttack) {
+                                                    for (const target of Object.values(this.object.targets)) {
+                                                        target.rollData.defenseType = '';
+                                                        target.rollData.defense = 0;
+                                                    }
+                                                } else {
+                                                    for (const target of Object.values(this.object.targets)) {
+                                                        if (target.rollData.defenseType === 'evasion') {
+                                                            target.rollData.defenseType = 'parry';
+                                                            target.rollData.defense = target.rollData.parry;
+                                                        }
                                                     }
                                                 }
                                             }
@@ -5432,6 +5450,28 @@ export default class RollForm extends HandlebarsApplicationMixin(ApplicationV2) 
                                                         target.rollData.parry += this._getFormulaValue(cleanedValue, triggerActor, charm);
                                                     }
                                                 }
+                                            }
+                                        }
+                                        break;
+                                    case 'specialDefenseEffect':
+                                        if (bonus.value === 'parryunblockable') {
+                                            this.object.parryUnblockable = true;
+                                            if (this.object.unblockableAttack) {
+                                                for (const target of Object.values(this.object.targets)) {
+                                                    target.rollData.defenseType = 'parry';
+                                                    target.rollData.defense = target.rollData.parry;
+                                                }
+                                                this.object.unblockableAttack = false;
+                                            }
+                                        }
+                                        if (bonus.value === 'dodgeundodgable') {
+                                            this.object.dodgeUndodgable = true;
+                                            if (this.object.undodgeableAttack) {
+                                                for (const target of Object.values(this.object.targets)) {
+                                                    target.rollData.defenseType = 'evasion';
+                                                    target.rollData.defense = target.rollData.evasion;
+                                                }
+                                                this.object.undodgeableAttack = false;
                                             }
                                         }
                                         break;

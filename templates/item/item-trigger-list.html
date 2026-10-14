@@ -182,6 +182,12 @@
                     {{selectOptions ../../selects.specialAttacks selected=bonus.value localize=true
                     blank=''}}
                 </select>
+                {{else ifEquals bonus.effect 'specialDefenseEffect'}}
+                <select name="system.triggers.dicerollertriggers.{{index}}.bonuses.{{bonusIndex}}.value"
+                    data-type="String">
+                    {{selectOptions ../../selects.specialDefenseEffects selected=bonus.value localize=true
+                    blank=''}}
+                </select>
                 {{else}}
                 {{#isBooleanTrigger bonus.effect}}
                 <select name="system.triggers.dicerollertriggers.{{index}}.bonuses.{{bonusIndex}}.value"
