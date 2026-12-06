@@ -739,6 +739,7 @@ exaltedthird.attributeExalts = [
   'architect',
   'lunar',
   'wounds',
+  'liminal',
 ]
 
 exaltedthird.secondaryStuntKeywords = {
@@ -1503,6 +1504,11 @@ exaltedthird.casteabilitiesmap = {
   'lich': ['bureaucracy', 'craft', 'integrity', 'investigation', 'linguistics', 'lore', 'medicine', 'occult'],
   'wight': ['bureaucracy', 'integrity', 'linguistics', 'lore', 'performance', 'presence', 'socialize', 'war'],
   'wraith': ['awareness', 'brawl', 'larceny', 'melee', 'occult', 'sail', 'stealth', 'survival'],
+  'blood': ['appearance', 'manipulation', 'stamina'],
+  'breath': ['dexterity', 'perception', 'wits'],
+  'flesh': ['charisma', 'stamina', 'strength'],
+  'marrow': ['intelligence', 'manipulation', 'wits'],
+  'soil': ['intelligence', 'perception', 'strength'],
 };
 
 exaltedthird.maidenabilities = {

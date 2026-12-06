@@ -655,7 +655,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     if (resetFavored) {
       for (let [key, attribute] of Object.entries(this.object.character.attributes)) {
         if (CONFIG.exaltedthird.casteabilitiesmap[this.object.character.caste.toLowerCase()]?.includes(key)) {
-          if (this.object.character.exalt === 'alchemcial') {
+          if (this.object.character.exalt === 'alchemcial' || this.object.character.exalt === 'liminal') {
             attribute.favored = true;
           }
           attribute.caste = true;
@@ -848,7 +848,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     if (this.object.character.exalt === 'solar' || this.object.character.exalt === 'abyssal' || this.object.character.exalt === 'infernal') {
       this.object.creationData.available.casteAbilities = 5;
     }
-    if (this.object.character.exalt === 'solar' || this.object.character.exalt === 'lunar' || this.object.character.exalt === 'abyssal' || this.object.character.exalt === 'infernal') {
+    if (this.object.character.exalt === 'liminal' || this.object.character.exalt === 'solar' || this.object.character.exalt === 'lunar' || this.object.character.exalt === 'abyssal' || this.object.character.exalt === 'infernal') {
       if (this.object.character.essence >= 2) {
         this.object.creationData.available.charms = 20;
         this.object.creationData.available.merits = 13;
@@ -868,6 +868,11 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
       this.object.creationData.available.favoredAttributes = 1;
       this.object.creationData.available.favoredAbilities = 0;
       this.object.creationData.available.charmSlots = (17 + (this.object.character.essence * 3)) - 15;
+    }
+    if (this.object.character.exalt === 'liminal') {
+      this.object.creationData.available.favoredAttributes = 1;
+      this.object.creationData.available.favoredAbilities = 0;
+      this.object.creationData.available.excellencies = 2;
     }
     if (this.object.character.exalt === 'dragonblooded') {
       this.object.creationData.available = {
@@ -1162,6 +1167,9 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     if (this.object.character.exalt === 'dragonblooded' || this.object.character.exalt === 'marchlord') {
       this.object.creationData.spent.excellencies = Math.min(5, Object.values(this.object.character.charms).filter(charm => charm.system.keywords.toLowerCase().includes('excellency') && this.object.character.abilities[charm.system.ability]?.favored).length);
       favoredCharms = Math.max(0, favoredCharms - this.object.creationData.spent.excellencies);
+    }
+    if (this.object.character.exalt === 'liminal') {
+      this.object.creationData.spent.excellencies = Math.min(2, Object.values(this.object.character.charms).filter(charm => charm.system.keywords.toLowerCase().includes('excellency') && this.object.character.abilities[charm.system.ability]?.favored).length);
     }
 
     this.object.creationData.spent.charms = nonFavoredCharms + favoredCharms;
