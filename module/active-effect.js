@@ -1,10 +1,10 @@
 import { getNumberFormula } from "./utils/utils.js";
 
 export default class ExaltedActiveEffect extends ActiveEffect {
-    apply(actor, change) {
+    static applyChange(targetDoc, change, options={}) {
         if (change.value) {
-            change.value = getNumberFormula(change.value, actor, change);
+            change.value = getNumberFormula(change.value, targetDoc, change);
         }
-        return super.apply(actor, change);
+        return super.applyChange(targetDoc, change, options);
     }
 }
