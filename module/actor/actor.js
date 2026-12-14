@@ -1972,7 +1972,7 @@ export class ExaltedThirdActor extends Actor {
       else {
         this.createEmbeddedDocuments('ActiveEffect', [{
           name: label,
-          icon: icon,
+          img: icon,
           origin: this.uuid,
           disabled: false,
           duration: {
