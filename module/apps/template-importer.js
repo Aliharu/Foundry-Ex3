@@ -1889,7 +1889,7 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
               newItem = true;
               actorData.system.settings.showescort = true;
             }
-            else if (textArray[index].trim().toLowerCase() === 'special abilities' || textArray[index].trim().toLowerCase() === 'special attacks' || textArray[index].trim().toLowerCase() === 'traits' || textArray[index].trim().toLowerCase() === 'excellencies') {
+            else if (textArray[index].trim().toLowerCase() === 'special abilities' || textArray[index].trim().toLowerCase() === 'special attacks' || textArray[index].trim().toLowerCase() === 'traits' || textArray[index].trim().toLowerCase() === 'excellencies' || textArray[index].trim().toLowerCase() === 'excellency') {
               itemType = 'specialability';
               index++;
               newItem = true;
@@ -2172,6 +2172,13 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
         }
         index++;
       }
+
+      for (const ritual of itemData.filter(item => item.type === 'ritual')) {
+        game.items
+          .filter(item => item.type === 'spell' && ritual.system.description.includes(item.name))
+          .forEach(item => itemData.push(foundry.utils.duplicate(item)));
+      }
+
       return itemData;
     } catch (error) {
       console.log(error);
