@@ -250,9 +250,9 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
           break;
         }
         if (triggerUpgrades) {
-          upgradeLines.push((textArray[index] || "").trim());
+          upgradeLines.push((textArray[index] || "").replace(/<[^>]*>/g, '').trim());
         }
-        if (textArray[index] === 'Keys' || textArray[index] === 'Submodules') {
+        if (textArray[index]?.replace(/<[^>]*>/g, '') === 'Keys' || textArray[index]?.replace(/<[^>]*>/g, '')  === 'Submodules') {
           triggerUpgrades = true;
         }
       }
