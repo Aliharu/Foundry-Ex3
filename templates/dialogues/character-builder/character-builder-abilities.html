@@ -67,7 +67,7 @@
           </div>
           <div>
             <b>{{localize "Ex3.Prerequisites"}}</b>: {{#each item.system.charmprerequisites as |prereq
-            id|}}<span>{{prereq.name}},</span>{{/each}} {{item.system.prerequisites}}
+            id|}}<span>{{prereq.name}}{{#if prereq.upgradename}} ({{prereq.upgradename}}){{/if}},</span>{{/each}} {{item.system.prerequisites}}
           </div>
           <div>
             {{{item.enritchedHTML}}}

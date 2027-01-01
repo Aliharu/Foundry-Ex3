@@ -960,6 +960,7 @@ export class ExaltedThirdItemSheet extends HandlebarsApplicationMixin(ItemSheetV
       name: itemObject.name,
       pack: data.pack,
       count: 1,
+      upgradename: data.upgradename ?? "",
     };
 
     if (itemObject.type === "charm") {
@@ -1057,6 +1058,10 @@ export class ExaltedThirdItemSheet extends HandlebarsApplicationMixin(ItemSheetV
       dragData = effect.toDragData();
     }
 
+    if(li.dataset.itemtype === "upgrade") {
+      dragData = li.dataset;
+    }
+
     if (!dragData) return;
 
     // Set data transfer
@@ -1079,6 +1084,7 @@ export class ExaltedThirdItemSheet extends HandlebarsApplicationMixin(ItemSheetV
     const data = foundry.applications.ux.TextEditor.getDragEventData(event);
     const item = this.item;
     const allowed = Hooks.call('dropItemSheetData', item, this, data);
+    if(data.itemtype === 'upgrade' && data.upgradename === '') return;
     if (allowed === false) return;
 
     // Handle different data types

@@ -8,18 +8,25 @@
   </div>
   <ol class="items-list" style="text-align:start;">
     {{#each data.character.charms as |item index|}}
-    <li class="item flexrow item-row" data-item-id="{{item._id}}">
-      <div class="item-image"><img class="list-item-image" src="{{item.img}}" title="{{item.name}}" width="24"
-          height="24" /></div>
-      <h4 class="item-name">{{item.name}}
-        <a class="item-control lower-charm-count" data-action="lowerCharmCount" title="Lower Charm Count"
-          data-type="charms" data-index="{{index}}"><i class="fas fa-minus"></i></a>
-        {{item.system.purchased}}
-        <a class="item-control add-charm-count" data-action="addCharmCount" title="Add Charm Count" data-type="charms"
-          data-index="{{index}}"><i class="fas fa-plus"></i></a>
-      </h4>
-      <div class="item-controls"><a class="item-control delete-item" data-action="deleteItem" title="Remove Charm"
-          data-type="charms" data-index="{{index}}"><i class="fas fa-trash"></i></a>
+    <li class="item item-row" data-item-id="{{item._id}}">
+      <div class="flexrow">
+        <div class="item-image"><img class="list-item-image" src="{{item.img}}" title="{{item.name}}" width="24"
+                  height="24" /></div>
+              <h4 class="item-name">{{item.name}}
+                <a class="item-control lower-charm-count" data-action="lowerCharmCount" title="Lower Charm Count"
+                  data-type="charms" data-index="{{index}}"><i class="fas fa-minus"></i></a>
+                {{item.system.purchased}}
+                <a class="item-control add-charm-count" data-action="addCharmCount" title="Add Charm Count" data-type="charms"
+                  data-index="{{index}}"><i class="fas fa-plus"></i></a>
+              </h4>
+              <div class="item-controls"><a class="item-control delete-item" data-action="deleteItem" title="Remove Charm"
+                  data-type="charms" data-index="{{index}}"><i class="fas fa-trash"></i></a></div>
+      </div>
+    {{#each item.system.upgrades as |upgrade upgradeIndex|}}
+    <div class="d-flex">
+      <label for="upgrade-checkbox-{{index}}-{{upgradeIndex}}" class="resource-label">{{upgrade.name}}</label><input id="upgrade-checkbox-{{index}}-{{upgradeIndex}}" name="object.character.charms.{{index}}.system.upgrades.{{upgradeIndex}}.active" type="checkbox" {{checked upgrade.active}}>
+    </div>
+    {{/each}}
     </li>
     <li class="item-description" style="text-align: start;">
       <div>
@@ -43,7 +50,7 @@
       </div>
       <div>
         <b>{{localize "Ex3.Prerequisites"}}</b>: {{#each item.system.charmprerequisites as |prereq
-        id|}}<span>{{prereq.name}},</span>{{/each}} {{item.system.prerequisites}}
+        id|}}<span>{{prereq.name}}{{#if prereq.upgradename}} ({{prereq.upgradename}}){{/if}},</span>{{/each}} {{item.system.prerequisites}}
       </div>
       <div>
         {{{item.enritchedHTML}}}
@@ -106,7 +113,7 @@
       </div>
       <div>
         <b>{{localize "Ex3.Prerequisites"}}</b>: {{#each item.system.charmprerequisites as |prereq
-        id|}}<span>{{prereq.name}},</span>{{/each}} {{item.system.prerequisites}}
+        id|}}<span>{{prereq.name}}{{#if prereq.upgradename}} ({{prereq.upgradename}}){{/if}},</span>{{/each}} {{item.system.prerequisites}}
       </div>
       <div>
         {{{item.enritchedHTML}}}
@@ -159,7 +166,7 @@
       </div>
       <div>
         <b>{{localize "Ex3.Prerequisites"}}</b>: {{#each item.system.charmprerequisites as |prereq
-        id|}}<span>{{prereq.name}},</span>{{/each}} {{item.system.prerequisites}}
+        id|}}<span>{{prereq.name}}{{#if prereq.upgradename}} ({{prereq.upgradename}}){{/if}},</span>{{/each}} {{item.system.prerequisites}}
       </div>
       <div>
         {{{item.enritchedHTML}}}
@@ -212,7 +219,7 @@
       </div>
       <div>
         <b>{{localize "Ex3.Prerequisites"}}</b>: {{#each item.system.charmprerequisites as |prereq
-        id|}}<span>{{prereq.name}},</span>{{/each}} {{item.system.prerequisites}}
+        id|}}<span>{{prereq.name}}{{#if prereq.upgradename}} ({{prereq.upgradename}}){{/if}},</span>{{/each}} {{item.system.prerequisites}}
       </div>
       <div>
         {{{item.enritchedHTML}}}
@@ -352,7 +359,7 @@
       </div>
       <div>
         <b>{{localize "Ex3.Prerequisites"}}</b>: {{#each item.system.charmprerequisites as |prereq
-        id|}}<span>{{prereq.name}},</span>{{/each}} {{item.system.prerequisites}}
+        id|}}<span>{{prereq.name}}{{#if prereq.upgradename}} ({{prereq.upgradename}}){{/if}},</span>{{/each}} {{item.system.prerequisites}}
       </div>
       <div>
         {{{item.enritchedHTML}}}

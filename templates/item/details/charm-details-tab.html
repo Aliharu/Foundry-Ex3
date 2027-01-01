@@ -107,7 +107,7 @@
                 <a data-drag="true" class="embeded-item-pill" data-action="showEmbeddedItem" data-id="{{item.id}}"
                     data-item-name="{{item.name}}" data-item-index="{{id}}" data-type="archetype">
                     <li data-item-index="{{id}}">
-                        {{item.name}} {{#ifGreater item.count 1}}x{{item.count}}{{/ifGreater}}
+                        {{item.name}} {{#ifGreater item.count 1}}{{#if item.upgradename}}({{item.upgradename}}){{/if}}x{{item.count}}{{/ifGreater}}
                         <i class="fas fa-trash" data-action="deleteEmbeddedItem" data-type="archetype"></i>
                     </li>
                 </a>
@@ -116,7 +116,7 @@
                 {{#each system.archetype.charmprerequisites as |item id|}}
                 <li class="embeded-item-pill" data-action="showEmbeddedItem" data-item-name="{{../name}}"
                     data-item-index="{{id}}" data-type="archetype">
-                    {{item.name}}
+                    {{item.name}}{{#ifGreater item.count 1}}{{#if item.upgradename}}({{item.upgradename}}){{/if}}x{{item.count}}{{/ifGreater}}
                 </li>
                 {{/each}}
                 {{/if}}

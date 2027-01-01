@@ -331,7 +331,21 @@ export class ExaltedThirdActor extends Actor {
       }
 
       if (item.system.charmprerequisites.length > 0) {
-        if (!item.system.charmprerequisites.every(prerequisite => itemIds.includes(prerequisite.id))) {
+        if (!item.system.charmprerequisites.every(prerequisite => {
+          const hasId = itemIds.includes(prerequisite.id);
+          if (!hasId) {
+            return false;
+          }
+          if (prerequisite.upgradename) {
+            const hasUpgrade = this.items.some(item =>
+              Object.values(item.system.upgrades ?? {}).some(
+                upgrade => upgrade.name === prerequisite.upgradename && upgrade.active
+              )
+            );
+            return hasUpgrade;
+          }
+          return true;
+        })) {
           validAbilityRequirement = false;
         }
       }

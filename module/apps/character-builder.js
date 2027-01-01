@@ -1116,22 +1116,34 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     let alchemicalCharmBonusPointDiscount = 0;
 
     for (const [key, charm] of Object.entries(this.object.character.charms)) {
+      let favored = false;
       if (this.object.character.attributes[charm.system.ability] && this.object.character.attributes[charm.system.ability].favored) {
-        favoredCharms += charm.system.purchased;
+        favored = true;
       } else if (this.object.character.abilities[charm.system.ability] && this.object.character.abilities[charm.system.ability].favored) {
-        favoredCharms += charm.system.purchased;
+        favored = true;
       }
       else if (CONFIG.exaltedthird.maidens.includes(charm.system.ability) && charm.system.ability === this.object.character.caste) {
-        favoredCharms += charm.system.purchased
+        favored = true
       }
       else if (charm.system.ability === 'universal') {
-        favoredCharms += charm.system.purchased
+        favored = true
       }
       else if (this.object.character.caste === 'casteless') {
-        favoredCharms += charm.system.purchased;
+        favored = true;
       }
-      else {
+      if (favored) {
+        favoredCharms += charm.system.purchased;
+      } else {
         nonFavoredCharms += charm.system.purchased;
+      }
+      for (const upgrade of Object.values(charm.system.upgrades)) {
+        if (upgrade.active) {
+          if (favored) {
+            favoredCharms += 1;
+          } else {
+            nonFavoredCharms += 1;
+          }
+        }
       }
       alchemicalCharmBonusPointDiscount += 3;
     }
@@ -2184,7 +2196,21 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
             return false;
           }
         }
-        return charm.system.charmprerequisites.length === 0 || itemIds.includes(charm._id) || charm.system.charmprerequisites.every(prerequisite => itemIds.includes(prerequisite.id));
+        return charm.system.charmprerequisites.length === 0 || itemIds.includes(charm._id) || charm.system.charmprerequisites.every(prerequisite => {
+          const hasId = itemIds.includes(prerequisite.id);
+          if (!hasId) {
+            return false;
+          }
+          if (prerequisite.upgradename) {
+            const hasUpgrade = Object.values(this.object.character.charms).some(item =>
+              Object.values(item.system.upgrades ?? {}).some(
+                upgrade => upgrade.name === prerequisite.upgradename && upgrade.active
+              )
+            );
+            return hasUpgrade;
+          }
+          return true;
+        });
       });
       if (archetypeCharms) {
         archetypeCharms = archetypeCharms.filter(charm => {

@@ -255,6 +255,7 @@ export function charmPrerequisite() {
         id: new fields.StringField({ initial: "" }),
         name: new fields.StringField({ initial: "" }),
         count: new fields.NumberField({ initial: 1 }),
+        upgradename: new fields.StringField({ initial: "" }),
     };
 }
 

@@ -50,7 +50,7 @@
                 <a data-drag="true" class="embeded-item-pill" data-action="showEmbeddedItem"  data-id="{{item.id}}" data-item-name="{{item.name}}"
                     data-item-index="{{id}}">
                     <li data-item-index="{{id}}">
-                        {{item.name}}{{#ifGreater item.count 1}}x{{item.count}}{{/ifGreater}}
+                        {{item.name}}{{#if item.upgradename}} ({{item.upgradename}}){{/if}}{{#ifGreater item.count 1}}x{{item.count}}{{/ifGreater}}
                         <i class="fas fa-trash" data-action="deleteEmbeddedItem"></i>
                     </li>
                 </a>
@@ -59,7 +59,7 @@
                 {{#each system.charmprerequisites as |item id|}}
                 <li class="embeded-item-pill" data-action="showEmbeddedItem" data-item-name="{{../name}}"
                     data-item-index="{{id}}">
-                    {{item.name}}{{#ifGreater item.count 1}}x{{item.count}}{{/ifGreater}}
+                    {{item.name}}{{#if item.upgradename}} ({{item.upgradename}}){{/if}}{{#ifGreater item.count 1}}x{{item.count}}{{/ifGreater}}
                 </li>
                 {{/each}}
                 {{/if}}

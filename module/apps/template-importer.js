@@ -252,7 +252,7 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
         if (triggerUpgrades) {
           upgradeLines.push((textArray[index] || "").replace(/<[^>]*>/g, '').trim());
         }
-        if (textArray[index]?.replace(/<[^>]*>/g, '') === 'Keys' || textArray[index]?.replace(/<[^>]*>/g, '')  === 'Submodules') {
+        if (textArray[index]?.replace(/<[^>]*>/g, '') === 'Keys' || textArray[index]?.replace(/<[^>]*>/g, '') === 'Submodules') {
           triggerUpgrades = true;
         }
       }
@@ -525,13 +525,27 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
       const charmData = foundry.utils.duplicate(charm);
       const splitPrereqs = charm.system.prerequisites.split(',');
       const newPrereqs = [];
-      for (const prereq of splitPrereqs) {
+      for (let prereq of splitPrereqs) {
+        const upgradeMatch = prereq.match(/\((.*?)\)/);
+        const parenthesesText = upgradeMatch ? upgradeMatch[1] : "";
+        let count = 1;
+        let upgradeName = ""
+        if (/x\d+/.test(parenthesesText)) {
+          count = parseInt(parenthesesText.replace(/\D/g, ''));
+        } else {
+          upgradeName = parenthesesText;
+        }
+        if (upgradeMatch) {
+          prereq = prereq.replace(/\s*\(.*?\)/g, '');
+        }
         const existingCharm = game.items.filter(item => item.type === 'charm' && item.system.charmtype === charm.system.charmtype && item.name.trim() === prereq.trim())[0];
         if (existingCharm) {
           charmData.system.charmprerequisites.push(
             {
               id: existingCharm.id,
-              name: existingCharm.name
+              name: existingCharm.name,
+              upgradename: upgradeName,
+              count: count,
             }
           );
         }

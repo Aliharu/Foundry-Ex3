@@ -5,7 +5,7 @@
                     class="fas fa-plus"></i></a></label>
     </div>
     {{#each system.upgrades as |upgrade index|}}
-    <div class="flex-group-center mb-1">
+    <div class="flex-group-center mb-1" data-drag="true" data-uuid="{{../item.uuid}}" data-upgradename="{{upgrade.name}}" data-itemtype="upgrade" data-type="Item">
         <div class="grid grid-2col flex-center">
             <div>
                 <div>
