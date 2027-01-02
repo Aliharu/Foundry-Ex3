@@ -598,6 +598,8 @@ export class ExaltedThirdItemSheet extends HandlebarsApplicationMixin(ItemSheetV
         id: foundry.utils.randomID(16),
         name: "",
         active: false,
+        ability: "",
+        essence: "",
       };
       this.item.update({ [`system.upgrades`]: newList });
     }

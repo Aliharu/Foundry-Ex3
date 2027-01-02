@@ -24,7 +24,9 @@
       </div>
     {{#each item.system.upgrades as |upgrade upgradeIndex|}}
     <div class="d-flex">
-      <label for="upgrade-checkbox-{{index}}-{{upgradeIndex}}" class="resource-label">{{upgrade.name}}</label><input id="upgrade-checkbox-{{index}}-{{upgradeIndex}}" name="object.character.charms.{{index}}.system.upgrades.{{upgradeIndex}}.active" type="checkbox" {{checked upgrade.active}}>
+      <label for="upgrade-checkbox-{{index}}-{{upgradeIndex}}" class="resource-label">{{upgrade.name}}{{#if upgrade.ability}} (<span
+          class="capitalize">{{item.system.ability}}</span> {{upgrade.ability}}){{/if}}{{#if upgrade.essence}} ({{localize "Ex3.Essence"}} {{upgrade.essence}}){{/if}}</label>
+      <input id="upgrade-checkbox-{{index}}-{{upgradeIndex}}" name="object.character.charms.{{index}}.system.upgrades.{{upgradeIndex}}.active" type="checkbox" {{checked upgrade.active}}>
     </div>
     {{/each}}
     </li>

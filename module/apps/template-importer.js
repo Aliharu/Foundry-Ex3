@@ -462,6 +462,24 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
     // NAME (number xp;
     const headerRegex = /^([A-Z][A-Za-z' \-]+)(?:\s*\((?!\d+xp)[^)]+\))?(?:\s*\([^)]+\))?:/;
     const keyNameRegex = /^([A-Z][A-Za-z' \-]+)(?=\s*(?:\(|:))/;
+    const essenceRegex = /\bessence\s*(?:\(\s*([+-]?\d+(?:\.\d+)?)\s*\)|([+-]?\d+(?:\.\d+)?))\b/i;
+
+    const abilityOrAttributeRegex = new RegExp(
+      String.raw`\b(?:` +
+      [
+        // Abilities
+        "archery", "athletics", "awareness", "brawl", "bureaucracy",
+        "craft", "dodge", "integrity", "investigation", "larceny",
+        "linguistics", "lore", "medicine", "melee", "occult",
+        "performance", "presence", "resistance", "ride", "sail",
+        "socialize", "stealth", "survival", "thrown", "war",
+        // Attributes
+        "strength", "dexterity", "stamina", "charisma", "manipulation",
+        "appearance", "perception", "intelligence", "wits",
+      ].join("|") +
+      String.raw`)\s*(?:\(\s*([+-]?\d+(?:\.\d+)?)\s*\)|([+-]?\d+(?:\.\d+)?))\b`,
+      "i"
+    );
     const entries = [];
     let buffer = [];
 
@@ -489,6 +507,13 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
       // Extract name (before first paren)
       const nameMatch = entry.match(keyNameRegex);
       const name = nameMatch ? nameMatch[1].trim() : "Unknown";
+      const essenceMatch = entry.toLowerCase().match(essenceRegex);
+      const abilityMatch = entry.toLocaleLowerCase().match(abilityOrAttributeRegex);
+      const essenceRaw = essenceMatch ? (essenceMatch[1] ?? essenceMatch[2]) : null;
+      const abilityRaw = abilityMatch ? (abilityMatch[1] ?? abilityMatch[2]) : null;
+
+      const essence = essenceRaw !== null ? Number(essenceRaw) : "";
+      const ability = abilityRaw !== null ? Number(abilityRaw) : "";
 
       // // Find all (...) groups
       // const parenGroups = [...entry.matchAll(/\(([^)]*)\)/g)].map(m => m[1]);
@@ -513,6 +538,8 @@ export default class TemplateImporter extends HandlebarsApplicationMixin(Applica
         id: foundry.utils.randomID(16),
         name,
         active: false,
+        ability: ability,
+        essence: essence,
       };
     }
 
